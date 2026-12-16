@@ -23,6 +23,7 @@ services:
       SPRING_DATASOURCE_URL: "jdbc:mysql://mysql:3306/user_management_db?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true&useSSL=false"
       SPRING_DATASOURCE_USERNAME: root
       SPRING_DATASOURCE_PASSWORD: root
+      SERVER_SERVLET_CONTEXT_PATH: /users
     depends_on:
       mysql:
         condition: service_healthy
@@ -36,6 +37,7 @@ services:
       DB_URL: "jdbc:mysql://mysql:3306/online_shop_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&createDatabaseIfNotExist=true"
       DB_USERNAME: root
       DB_PASSWORD: root
+      SERVER_SERVLET_CONTEXT_PATH: /shop
     depends_on:
       mysql:
         condition: service_healthy
@@ -49,6 +51,7 @@ services:
       DB_URL: "jdbc:mysql://mysql:3306/online_school_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&createDatabaseIfNotExist=true"
       DB_USERNAME: root
       DB_PASSWORD: root
+      SERVER_SERVLET_CONTEXT_PATH: /school
     depends_on:
       mysql:
         condition: service_healthy
@@ -62,10 +65,24 @@ services:
       SPRING_DATASOURCE_URL: "jdbc:mysql://mysql:3306/product_management_db?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true&useSSL=false"
       SPRING_DATASOURCE_USERNAME: root
       SPRING_DATASOURCE_PASSWORD: root
+      SERVER_SERVLET_CONTEXT_PATH: /products
     depends_on:
       mysql:
         condition: service_healthy
     restart: unless-stopped
 
+  nginx:
+    image: nginx:1.28-alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx:/etc/nginx/conf.d:ro
+    depends_on:
+      - one-user-management-api
+      - online-shop-api
+      - online-school-api
+      - product-management-api
+    restart: unless-stopped
+ 
 volumes:
   mysql_data:

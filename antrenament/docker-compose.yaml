@@ -2,7 +2,7 @@ services:
   nginx:
     image: nginx:1.28-alpine
     ports:
-      - "80:80"
+      - "8081:80"
     volumes:
       - ./nginx:/etc/nginx/conf.d:ro
     depends_on:
